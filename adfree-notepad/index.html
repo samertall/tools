@@ -1,13 +1,116 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A simple, private, ad-free online notepad. Create, edit, and save your notes locally."><title>Online Notepad — Ad-free</title>
+<script>
+(() => {
+  try {
+    if (localStorage.getItem('adfree-notepad-theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch {}
+})();
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#333;font:14px Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #337ab7;outline-offset:2px}button{background:#fff;border:1px solid #ccc;border-radius:3px;padding:7px 12px}button:hover{background:#eee}header{height:52px;border-bottom:1px solid #ddd;background:#f8f8f8;display:flex;align-items:center;gap:10px;padding:0 18px}header h1{margin:0;font-size:20px;font-weight:500}header .mark{font-size:23px;color:#777}header small{margin-left:auto;color:#666}#toggle{display:none}main{display:flex;height:calc(100dvh - 52px);min-height:350px}aside{width:260px;flex-shrink:0;background:#f7f7f7;border-right:1px solid #d4d4d4;display:flex;flex-direction:column;padding:12px;gap:10px}.primary{background:#337ab7;color:#fff;border-color:#2e6da4}.primary:hover{background:#286090}.sidebar-actions{display:flex;gap:6px}.sidebar-actions input{width:100%;min-width:0;padding:8px;border:1px solid #ccc;border-radius:3px}.sidebar-actions details{flex-shrink:0}details{position:relative}summary{list-style:none;cursor:pointer;padding:8px 12px;border-radius:2px;white-space:nowrap}summary::-webkit-details-marker{display:none}summary:hover,details[open]>summary{background:#e7e7e7}nav{display:flex;flex-wrap:wrap;align-items:center;min-height:37px;background:#f4f4f4;border-bottom:1px solid #ccc;padding:0 5px}.menu{position:absolute;z-index:5;top:100%;left:0;min-width:190px;background:#fff;border:1px solid #ccc;border-radius:2px;box-shadow:0 3px 8px #0002;padding:4px 0}.menu button{display:flex;justify-content:space-between;gap:18px;text-align:left;width:100%;border:0;border-radius:0;padding:8px 12px;background:#fff;white-space:nowrap}.menu button:hover{background:#e8f1f9}.menu kbd{font:11px Arial;color:#777}.menu hr{border:0;border-top:1px solid #ddd;margin:4px 0}.sidebar-actions .menu{left:auto;right:0}#notes{overflow:auto;flex:1;display:flex;flex-direction:column;gap:4px}.note{position:relative;text-align:left;width:100%;padding:10px 30px 10px 9px;border:1px solid transparent;background:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.note.active{background:#e1eaf2;border-color:#c5d7e6}.note small{display:block;font-size:11px;color:#777;margin-top:5px;overflow:hidden;text-overflow:ellipsis}.note-row{position:relative}.remove{position:absolute;right:3px;top:5px;border:0;background:transparent;padding:4px 7px;color:#777}.aside-foot{display:flex;justify-content:space-between;gap:5px}.aside-foot button{flex:1}section.editor{min-width:0;flex:1;display:flex;flex-direction:column}.titlebar{display:flex;align-items:center;gap:10px;border-bottom:1px solid #ddd;padding:8px 12px;background:#fff}#title{border:1px solid transparent;font-size:16px;font-weight:500;padding:6px 4px;width:100%;min-width:0}#title:hover,#title:focus{border-color:#ccc}.titlebar span{white-space:nowrap;font-size:11px;color:#777}#text{resize:none;flex:1;width:100%;min-height:0;border:0;outline:none;padding:15px 18px;font:16px/1.5 Arial,sans-serif;background:#fff;tab-size:4}#status{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f5f5f5;border-top:1px solid #ddd;padding:7px 12px;font-size:12px;color:#555}#status[hidden]{display:none}dialog{border:1px solid #aaa;border-radius:4px;padding:0;width:min(440px,calc(100% - 28px));box-shadow:0 5px 24px #0003}dialog::backdrop{background:#0004}.dialog-head{background:#f4f4f4;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:600}.dialog-head button{padding:2px 8px;background:transparent;border:0;font-size:20px}.dialog-body{padding:16px}.field{display:flex;align-items:center;gap:10px;margin-bottom:12px}.field>label{width:105px}.field input,.field select{min-width:0;flex:1;padding:7px;border:1px solid #bbb;border-radius:3px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(33px,1fr));gap:4px;max-height:290px;overflow:auto}.choices button{padding:5px;min-height:34px;font-size:17px}.choices button.chosen{border-color:#337ab7;background:#e7f2ff}.help{line-height:1.7}.help p{margin:0 0 12px}#msg{color:#666;font-size:12px;min-height:15px;margin-top:8px}.print{display:none}@media(max-width:650px){header{padding:0 10px}header small{display:none}#toggle{display:block}aside{position:absolute;left:0;top:52px;bottom:0;z-index:10;box-shadow:4px 0 10px #0002;width:min(290px,85vw);display:none}aside.visible{display:flex}nav summary{padding:8px 7px}nav .menu{min-width:150px}nav details:nth-last-child(-n+2) .menu{left:auto;right:0}#status{font-size:11px;gap:6px}#text{padding:12px}}@media print{body{display:block}header,main,dialog{display:none!important}.print{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12pt/1.5 Arial,sans-serif}}
+
+/* Appearance: preserve the existing light theme; dark mode is opt-in. */
+:root{color-scheme:light}
+#theme-toggle{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:36px;padding:0}
+#theme-toggle svg{width:18px;height:18px;display:block}
+#theme-toggle .sun-icon{display:none}
+:root[data-theme="dark"] #theme-toggle .moon-icon{display:none}
+:root[data-theme="dark"] #theme-toggle .sun-icon{display:block}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --dark-editor:#161b22;
+  --dark-panel:#20262e;
+  --dark-raised:#2a323d;
+  --dark-hover:#343f4d;
+  --dark-border:#485564;
+  --dark-text:#e6edf3;
+  --dark-muted:#aebbc9;
+  --dark-selection:#294768;
+  --dark-focus:#86baff;
+}
+:root[data-theme="dark"] body{background:var(--dark-editor);color:var(--dark-text)}
+:root[data-theme="dark"] header,
+:root[data-theme="dark"] aside,
+:root[data-theme="dark"] nav,
+:root[data-theme="dark"] #status,
+:root[data-theme="dark"] .dialog-head{background:var(--dark-panel);border-color:var(--dark-border)}
+:root[data-theme="dark"] header .mark,
+:root[data-theme="dark"] header small,
+:root[data-theme="dark"] .menu kbd,
+:root[data-theme="dark"] .note small,
+:root[data-theme="dark"] .remove,
+:root[data-theme="dark"] .titlebar span,
+:root[data-theme="dark"] #status,
+:root[data-theme="dark"] #msg{color:var(--dark-muted)}
+:root[data-theme="dark"] button{background:var(--dark-raised);border-color:var(--dark-border)}
+:root[data-theme="dark"] button:hover,
+:root[data-theme="dark"] summary:hover,
+:root[data-theme="dark"] details[open]>summary{background:var(--dark-hover)}
+:root[data-theme="dark"] .primary{background:#3067a4;color:#fff;border-color:#5284bd}
+:root[data-theme="dark"] .primary:hover{background:#285889}
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="file"]),
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea{background:var(--dark-editor);color:var(--dark-text);border-color:var(--dark-border);caret-color:var(--dark-text)}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:var(--dark-muted);opacity:1}
+:root[data-theme="dark"] .menu,
+:root[data-theme="dark"] dialog{background:var(--dark-panel);color:var(--dark-text);border-color:var(--dark-border);box-shadow:0 5px 20px #0008}
+:root[data-theme="dark"] .menu button{background:transparent}
+:root[data-theme="dark"] .menu button:hover{background:var(--dark-hover)}
+:root[data-theme="dark"] .menu hr{border-color:var(--dark-border)}
+:root[data-theme="dark"] .note,
+:root[data-theme="dark"] .remove,
+:root[data-theme="dark"] .dialog-head button{background:transparent;border-color:transparent}
+:root[data-theme="dark"] .note:hover,
+:root[data-theme="dark"] .remove:hover,
+:root[data-theme="dark"] .dialog-head button:hover{background:var(--dark-hover)}
+:root[data-theme="dark"] .note.active,
+:root[data-theme="dark"] .choices button.chosen{background:var(--dark-selection);border-color:#6a9dd1}
+:root[data-theme="dark"] .titlebar,
+:root[data-theme="dark"] #text{background:var(--dark-editor);border-color:var(--dark-border)}
+:root[data-theme="dark"] #title{border-color:transparent}
+:root[data-theme="dark"] #title:hover,
+:root[data-theme="dark"] #title:focus{border-color:var(--dark-border)}
+:root[data-theme="dark"] :is(button,input,select,textarea,summary):focus-visible{outline-color:var(--dark-focus)}
+:root[data-theme="dark"] ::selection{background:var(--dark-selection);color:var(--dark-text)}
+:root[data-theme="dark"] dialog::backdrop{background:#0009}
+@media(max-width:650px){
+  header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #theme-toggle{margin-left:auto;width:44px;height:44px}
+}
+@media print{
+  :root[data-theme="dark"]{color-scheme:light}
+  :root[data-theme="dark"] body{background:#fff;color:#000}
+}
 </style></head><body>
-<header><button id="toggle" aria-label="Toggle notes" aria-expanded="false">☰</button><span class="mark" aria-hidden="true">▤</span><h1>Online Notepad</h1><small>Ad-free · Local storage</small></header>
+<header><button id="toggle" aria-label="Toggle notes" aria-expanded="false">☰</button><span class="mark" aria-hidden="true">▤</span><h1>Online Notepad</h1><small>Ad-free · Local storage</small><button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M19.07 4.93l-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg></button></header>
 <main><aside id="sidebar"><button class="primary" id="create">+ Create new</button><div class="sidebar-actions"><input id="search" type="search" placeholder="Search..." aria-label="Search notes"><details><summary aria-label="Note list options">⋮</summary><div class="menu"><button data-sort="name">Alphabetical</button><button data-sort="created">Creation date</button><button data-sort="updated">Last modified</button><hr><button data-view="compact">Compact View</button><button data-view="detailed">Detailed View</button></div></details></div><div id="notes" aria-label="Notes"></div><div class="aside-foot"><button data-act="backup">Backup</button><button data-act="restore">Restore</button><button data-act="clear">Clear</button></div></aside>
 <section class="editor" aria-label="Note editor"><nav aria-label="Editor menus" id="menus"></nav><div class="titlebar"><input id="title" aria-label="Note title" placeholder="Untitled Note" autocomplete="off"><span id="saveState" role="status">Saved</span></div><textarea id="text" aria-label="Note text" spellcheck="true"></textarea><div id="status"><span id="position">Ln 1, Col 1</span><span id="count">Words: 0</span><span id="chars">Characters: 0</span></div></section></main>
 <input type="file" id="file" hidden accept=".txt,.text,.md,.csv,.log,.json,text/*"><input type="file" id="backupFile" hidden accept=".json,application/json"><dialog id="dialog"><div class="dialog-head"><span id="dialogTitle"></span><button id="close" aria-label="Close dialog">×</button></div><div class="dialog-body" id="dialogBody"></div></dialog><div class="print" id="print"></div>
+<script>
+(() => {
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  const key = 'adfree-notepad-theme';
+  function applyTheme(theme, remember = false) {
+    const dark = theme === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    if (remember) {
+      try { localStorage.setItem(key, root.dataset.theme); } catch {}
+    }
+  }
+  applyTheme(root.dataset.theme);
+  toggle.addEventListener('click', () => {
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  });
+})();
+</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), title=$('title'), editor=$('text'), dialog=$('dialog'), body=$('dialogBody'), storage='adfree-notepad-v1';
